@@ -1,3 +1,3 @@
 * Home
 * Tutorials
- * LCD Control
+ * [LCD Control](https://github.com/Octogonapus/BCI/wiki/LCD-Control-Tutorial)
