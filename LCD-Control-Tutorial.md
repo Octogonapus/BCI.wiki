@@ -2,7 +2,7 @@
 
 ---
 ### Usage Guide:
-Before you include `BCI.h`, you must define `MENU_NUM` to be the number of menus in your menu system. For example, `#define MENU_NUM 2` is appropriate for a system using two menus.
+Before you include `BCI.h`, you must define `MENU_NUM` as the number of menus in your menu system. For example, `#define MENU_NUM 2` is appropriate for a system using two menus.
 
 In addition, the function `void invoke(int func)` must be implemented. This function is used for menu callbacks. The value of the callback is passed to `invoke` as `int func`. The recommended implementation of `invoke` is to switch over `int func`.
 
