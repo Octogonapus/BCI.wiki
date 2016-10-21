@@ -62,6 +62,9 @@ Here, `m1` and `m2` have become an array specified by `m1`, the first element of
 
 This task is the main LCD Control task. Start this task when your all of your menus are initialized and you want to begin interaction.
 
+-
+For further reference, see `Modules\Core\lcdControl.h`
+
 ---
 ### Typical usage:
 
