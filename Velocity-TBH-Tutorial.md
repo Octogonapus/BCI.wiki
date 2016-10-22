@@ -56,9 +56,19 @@ This function sets the `outValApprox` for the TBH controller.
 This function returns the current `outValApprox` for the TBH controller.
 
 ---
+`int vel_TBH_StepVelocity(vel_TBH *tbh)`
+
+This functions step the math for measuring velocity without stepping any output math and returns the measured velocity.
+
+---
+`int vel_TBH_StepController(vel_TBH *tbh)`
+
+This function performs one math step of the TBH controller and returns its output.
+
+---
 ### Typical Usage:
 
-    //We will have a quadrature encoder for the PID controller to run off of and a
+    //We will have a quadrature encoder for the TBH controller to run off of and a
     //motor to control the robot
     #pragma config(Sensor, dgtl7,  myQuad,  sensorQuadEncoder)
     #pragma config(Motor,  port2,   myMotor, tmotorVex393_MC29, openLoop)
@@ -66,17 +76,17 @@ This function returns the current `outValApprox` for the TBH controller.
 
     #include "BCI.h"
 
-    vel_PID myPID; //Make a pid controller
+    vel_TBH myTBH; //Make a tbh controller
 
     task main()
     {
-      //Initialize our pid controller with sensor myQuad and gains
-      //kP = 1, kI = 2, and kD = 3
-      vel_PID_InitController(&myPID, myQuad, 1, 2, 3);
+      //Initialize our tbh controller with sensor myQuad and gains
+      //gain = 1, approximate controller output at zero error = 80
+      vel_TBH_InitController(&myTBH, myQuad, 1, 80);
 
-      //Set the target velocity for our pid controller
-      vel_PID_SetTargetVelocity(&myPID, 10);
+      //Set the target velocity for our tbh controller
+      vel_TBH_SetTargetVelocity(&myTBH, 10);
 
-      //Run our motor with the output of the pid controller
-      motor[myMotor] = vel_PID_StepController(&myPID);
+      //Run our motor with the output of the tbh controller
+      motor[myMotor] = vel_TBH_StepController(&myTBH);
     }
